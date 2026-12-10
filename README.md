@@ -37,6 +37,17 @@ Nous avons ajouté une boucle `while (1)` pour pouvoir saisir plusieurs commande
 <img width="934" height="399" alt="image" src="https://github.com/user-attachments/assets/8e003a78-6190-477a-abab-cee3bd81c3c5" />
 Nous avons testé ce fonctionnement en exécutant successivement date et ls. Le prompt est réapparu après chaque commande, sans avoir à relancer le shell.
 
+### Question 3 – Sortie du shell avec `exit` ou `Ctrl+D`
 
+- **Commande `exit`** — Nous utilisons `strncmp()` pour reconnaître la commande `exit` avant l’appel à `fork()`. Le shell quitte alors la boucle avec `break`, sans créer de processus fils.
+- **Raccourci `Ctrl+D`** — Lorsque la ligne est vide, `Ctrl+D` indique une fin de saisie. `read()` renvoie alors `0`, ce qui permet de quitter la boucle.
+- **Message de sortie** — Nous avons placé le `write()` après la boucle pour afficher `Bye bye...` une seule fois dans les deux cas.
+
+<img width="926" height="265" alt="image" src="https://github.com/user-attachments/assets/2951b8ad-b844-4109-8b3a-37f546c281d3" />
+<img width="926" height="157" alt="image" src="https://github.com/user-attachments/assets/6f39d619-318d-4423-a4fa-888e6fd9634e" />
+
+Lors du premier test, nous avons exécuté la commande `date`, puis saisi `exit` pour quitter le shell. Lors du second test, nous avons appuyé sur **Ctrl+D** alors que la ligne de commande était vide. `read()` a alors renvoyé `0`, ce qui a entraîné la sortie de la boucle. Sur la deuxième capture, `Bye bye...` apparaît sur la même ligne que le prompt, car **Ctrl+D** ne provoque pas de retour à la ligne. Dans les deux cas, le shell a affiché le message de sortie et rendu la main au terminal.
+
+### Question 4 – Affichage du code de retour ou du signal de la commande précédente dans le prompt
 
 
