@@ -72,4 +72,15 @@ Nous avons ajouté un découpage de la saisie avec `strtok()`. Les mots séparé
 <img width="1138" height="494" alt="image" src="https://github.com/user-attachments/assets/faed587f-5af6-447e-8f1e-94886ce50c66" />
 
  La commande a affiché la liste détaillée des fichiers et dossiers, y compris les éléments cachés comme `.git`. Le prompt suivant indique `[exit:0\|4ms]`. |
+### Question 7 – Redirection de l’entrée et de la sortie standard
 
+Le but est de permettre à une commande de lire son entrée depuis un fichier avec `<` ou d’écrire sa sortie dans un fichier avec `>`.
+
+**Piste envisagée**
+
+Le shell repérerait les symboles `<` et `>` ainsi que les noms des fichiers associés. Il les retirerait ensuite de la liste des arguments transmis à `execvp()`.
+
+Dans le processus fils, juste avant `execvp()`, nous ouvririons le fichier avec `open()`, puis utiliserions `dup2()` pour le relier à l’entrée ou à la sortie standard. Ainsi, la redirection s’appliquerait seulement à la commande lancée.
+
+- `ls > filelist.txt` écrirait la liste des fichiers dans `filelist.txt`.
+- `wc -l < filelist.txt` lirait `filelist.txt` et afficherait son nombre de lignes.
