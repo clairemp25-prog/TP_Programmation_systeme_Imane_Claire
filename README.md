@@ -49,5 +49,27 @@ Nous avons testé ce fonctionnement en exécutant successivement date et ls. Le 
 Lors du premier test, nous avons exécuté la commande `date`, puis saisi `exit` pour quitter le shell. Lors du second test, nous avons appuyé sur **Ctrl+D** alors que la ligne de commande était vide. `read()` a alors renvoyé `0`, ce qui a entraîné la sortie de la boucle. Sur la deuxième capture, `Bye bye...` apparaît sur la même ligne que le prompt, car **Ctrl+D** ne provoque pas de retour à la ligne. Dans les deux cas, le shell a affiché le message de sortie et rendu la main au terminal.
 
 ### Question 4 – Affichage du code de retour ou du signal de la commande précédente dans le prompt
+Nous avons remplacé `waitpid(pid, NULL, 0)` par `waitpid(pid, &status, 0)` pour que le processus père récupère le statut de fin du fils. Si le fils se termine en renvoyant un code, nous le récupérons avec `WEXITSTATUS()`. S’il est terminé par un signal, nous récupérons le numéro du signal avec `WTERMSIG()`. Nous préparons ensuite le nouveau prompt avec `snprintf()` et l’affichons avec `write()` au tour suivant.
 
+**Résultat obtenu dans le terminal**
+<img width="1143" height="223" alt="image" src="https://github.com/user-attachments/assets/5085b04d-d0bf-49bc-9db2-782271bf7799" />
+Le statut affiché correspond à la commande précédente. Sur la capture, `[exit:1]` est donc le résultat de `false`, affiché juste avant la saisie de `cat`.
+
+### Question 5 – Mesure et affichage du temps d’exécution
+
+Nous utilisons `clock_gettime()` avec `CLOCK_MONOTONIC` pour mesurer le temps écoulé. Le processus père relève un premier instant juste avant `fork()`, puis un second après `waitpid()`, quand le fils a terminé. Nous calculons la différence, la convertissons en millisecondes et l’ajoutons au statut dans le prompt suivant avec `snprintf()`.
+
+**Résultat obtenu dans le terminal**
+<img width="1141" height="293" alt="image" src="https://github.com/user-attachments/assets/ba1a8204-f50b-4bca-808d-da8c265115f3" />
+
+Le second `cat` a été arrêté par `SIGKILL` (signal 9). Pour `cat`, la durée mesurée inclut aussi le temps passé à attendre une saisie dans le terminal.
+
+### Question 6 – Exécution de commandes avec des arguments
+
+Nous avons ajouté un découpage de la saisie avec `strtok()`. Les mots séparés par des espaces ou des tabulations sont rangés dans le tableau `args`. Le premier mot correspond au nom du programme, et un `NULL` marque la fin du tableau. Le processus fils utilise ensuite `execvp(args[0], args)` pour lancer le programme avec ses arguments.
+
+**Résultat obtenu dans le terminal**
+<img width="1138" height="494" alt="image" src="https://github.com/user-attachments/assets/faed587f-5af6-447e-8f1e-94886ce50c66" />
+
+ La commande a affiché la liste détaillée des fichiers et dossiers, y compris les éléments cachés comme `.git`. Le prompt suivant indique `[exit:0\|4ms]`. |
 
