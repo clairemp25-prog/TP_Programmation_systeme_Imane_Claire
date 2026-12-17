@@ -5,6 +5,11 @@
 Développer en C un mini-shell appelé `enseash`, capable de lancer
 des commandes et d’afficher leur code de retour et leur temps d’exécution.
 
+## Utilisation de l’IA
+
+Nous avons utilisé Gemini en mode « apprentissage » si besoin, afin d'obtenir des explications plutôt que du code tout fait (notamment pour la question 6).
+
+
 ## Question 1 – Affichage du message d’accueil et du prompt
 Nous utilisons write pour afficher le message d’accueil, puis le prompt enseash % sur la sortie standard (STDOUT_FILENO). Le prompt se termine par un espace, sans retour à la ligne, pour que l’utilisateur puisse saisir sa commande à la suite dès la question 2.
 
@@ -84,3 +89,5 @@ Dans le processus fils, juste avant `execvp()`, nous ouvririons le fichier avec 
 
 - `ls > filelist.txt` écrirait la liste des fichiers dans `filelist.txt`.
 - `wc -l < filelist.txt` lirait `filelist.txt` et afficherait son nombre de lignes.
+
+Notre README se conclut ici.
