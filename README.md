@@ -7,7 +7,7 @@ des commandes et d’afficher leur code de retour et leur temps d’exécution.
 
 ## Utilisation de l’IA
 
-Nous avons utilisé Gemini en mode « apprentissage » si besoin, afin d'obtenir des explications plutôt que du code tout fait (notamment pour la question 6).
+Nous avons utilisé Gemini en mode « apprentissage » quand on sentait vraiment le besoin , afin d'obtenir des explications plutôt que du code tout fait (notamment pour la question 6).
 
 
 ## Question 1 – Affichage du message d’accueil et du prompt
